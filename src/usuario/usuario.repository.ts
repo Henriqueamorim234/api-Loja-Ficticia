@@ -1,10 +1,11 @@
 import { Injectable } from '@nestjs/common';
+import { UsuarioEntity } from './usuario.entity.js';
 
 @Injectable()
 export class UsuarioRepository {
-  private usuarios: any[] = [];
+  private usuarios: UsuarioEntity[] = [];
 
-  async salvarUsuario(usuario: any) {
+  async salvarUsuario(usuario: UsuarioEntity) {
     this.usuarios.push(usuario);
   }
 
