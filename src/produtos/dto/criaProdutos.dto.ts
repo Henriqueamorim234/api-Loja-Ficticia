@@ -6,6 +6,7 @@ import {
   IsNumber,
   IsPositive,
   IsString,
+  IsUUID,
   MaxLength,
   Min,
   ValidateNested,
@@ -31,6 +32,9 @@ export class ImagemProdutoDTO {
 }
 
 export class CriaProdutoDTO {
+  @IsUUID(undefined, { message: 'O ID do usuário é inválido' })
+  usuarioId: string;
+
   @IsString({ message: 'O nome do produto deve ser um texto' })
   @IsNotEmpty({ message: 'O nome do produto não pode ser vazio' })
   nome: string;
