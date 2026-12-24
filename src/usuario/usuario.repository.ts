@@ -11,4 +11,11 @@ export class UsuarioRepository {
   async listarUsuarios() {
     return this.usuarios;
   }
+
+  async buscarUsuarioPorEmail(email: string): Promise<Boolean> {
+    const PossivelUsuario = this.usuarios.find(
+      (usuario) => usuario.email === email,
+    );
+    return PossivelUsuario ? true : false;
+  }
 }
